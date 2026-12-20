@@ -1,0 +1,615 @@
+{
+  "info": {
+    "name": "PawCare | UAS API | Yandri Utama 25781025",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Jalankan berurutan menggunakan server demo lokal. Isi variabel password pada environment lokal, jangan bagikan. Runner membuat pasien dan dua kunjungan uji yang tetap tercatat di riwayat. AI opsional dikirim manual."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8085"
+    },
+    {
+      "key": "username",
+      "value": "petugas"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Masuk petugas",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "pm.variables.set('csrf',r.csrf);",
+              "pm.test('Tanpa hash sandi',()=>pm.expect(r.petugas).not.to.have.property('password_hash'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Periksa sesi",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sesi",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Daftarkan hewan uji",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/hewan",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"{{petName}}\",\n  \"jenis\": \"Kucing\",\n  \"umur_bulan\": 21,\n  \"pemilik\": \"Pemilik Demo\",\n  \"hp\": \"081234567890\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('petName','Milo-'+Date.now());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "const r=pm.response.json();",
+              "pm.variables.set('petId',r.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Cari nama pasien",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/hewan?q={{petName}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "pm.test('Nama cocok',()=>pm.expect(r.data[0].nama).to.eql(pm.variables.get('petName')));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Cari nomor HP pemilik",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/hewan?q=081234567890",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "pm.test('Pasien ditemukan',()=>pm.expect(r.data.some(x=>x.id===pm.variables.get('petId'))).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Detail pasien",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/hewan/{{petId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Kunjungan rendah",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/kunjungan",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hewan_id\": {{petId}},\n  \"keluhan\": \"Keluhan uji rendah\",\n  \"urgensi\": \"rendah\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "const r=pm.response.json();",
+              "pm.variables.set('first',r.id);",
+              "pm.test('Awalnya menunggu',()=>pm.expect(r.status).to.eql('menunggu'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Kunjungan darurat",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/kunjungan",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hewan_id\": {{petId}},\n  \"keluhan\": \"Keluhan uji darurat\",\n  \"urgensi\": \"darurat\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "const r=pm.response.json();",
+              "pm.variables.set('second',r.id);",
+              "pm.test('Awalnya menunggu',()=>pm.expect(r.status).to.eql('menunggu'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Prioritas darurat",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/antrean",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "const ids=r.data.map(x=>x.id);",
+              "pm.test('Darurat lebih dahulu',()=>{const i=ids.indexOf(pm.variables.get('second'));pm.expect(i).to.be.at.least(0);pm.expect(i).to.be.below(ids.indexOf(pm.variables.get('first')));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Koreksi urgensi dan periksa",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/kunjungan/{{second}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"diperiksa\",\n  \"urgensi\": \"sedang\",\n  \"versi\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "pm.test('Koreksi tersimpan',()=>pm.expect(r.urgensi).to.eql('sedang'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Urutan datang kembali berlaku",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/antrean",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "const ids=r.data.map(x=>x.id);",
+              "pm.test('Rendah lebih dulu daripada sedang',()=>{const i=ids.indexOf(pm.variables.get('first'));pm.expect(i).to.be.at.least(0);pm.expect(i).to.be.below(ids.indexOf(pm.variables.get('second')));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Tolak status tidak sah",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/kunjungan/{{second}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"hapus\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\",()=>pm.response.to.have.status(422));",
+              "const r=pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Tolak penghapusan",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/kunjungan/{{first}}",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 405\",()=>pm.response.to.have.status(405));",
+              "const r=pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Tandai batal",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/kunjungan/{{first}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"batal\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Selesaikan pemeriksaan",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/kunjungan/{{second}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"selesai\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Cek detail selesai",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/kunjungan/{{second}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "pm.test('Sudah selesai',()=>pm.expect(r.status).to.eql('selesai'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Antrean bersih",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/antrean",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "pm.test('Tidak ada di antrean',()=>pm.expect(r.data.some(x=>x.hewan_id===pm.variables.get('petId'))).to.be.false);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Riwayat tetap ada",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/hewan/{{petId}}/riwayat",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();",
+              "pm.test('Kedua kunjungan tersimpan',()=>pm.expect(r.data.map(x=>x.status)).to.have.members(['selesai','batal']));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Semua kunjungan",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/kunjungan",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 Keluar",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/logout",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const r=pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 Akses tanpa sesi",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/antrean",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\",()=>pm.response.to.have.status(401));",
+              "const r=pm.response.json();"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PawCare · Klinik Hewan</title>
+    <link rel="stylesheet" href="/assets/style.css?v=31" />
+    <link rel="stylesheet" href="/assets/buddy.css?v=31" />
+    <link rel="icon" href="/assets/logo.svg" />
+    <script defer src="/assets/app.js?v=31"></script>
+  </head>
+  <body>
+    <section id="login" hidden>
+      <div class="loginBox">
+        <div class="cover">
+          <div class="brand"><img src="/assets/logo.svg" alt="" />PawCare</div>
+          <div>
+            <h1>Setiap pasien<br />punya <em>cerita.</em></h1>
+            <p>Kelola antrean dan riwayat kunjungan hewan dalam satu tempat.</p>
+          </div>
+          <svg viewBox="0 0 500 320" class="buddy" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="fur" x2="0" y2="1">
+                <stop stop-color="#ffc87b" />
+                <stop offset="1" stop-color="#eba052" />
+              </linearGradient>
+              <linearGradient id="flop" x2=".3" y2="1">
+                <stop stop-color="#bf723e" />
+                <stop offset="1" stop-color="#924925" />
+              </linearGradient>
+              <linearGradient id="glove" x2="0" y2="1">
+                <stop stop-color="#fff8e6" />
+                <stop offset=".62" stop-color="#ffe0ad" />
+                <stop offset="1" stop-color="#ed9e53" />
+              </linearGradient>
+              <path id="twinkle" d="M0 -14 Q2 -2 12 0 Q2 2 0 14 Q-2 2 -12 0 Q-2 -2 0 -14" fill="#fff" />
+              <g id="sprout">
+                <path fill="#60b596" d="M0 0 C-34 -5 -60 -60 -41 -80 C-19 -92 6 -26 0 0" />
+                <path stroke="#309577" fill="none" stroke-width="2" d="M0 0Q-15 -42 -35 -66" />
+              </g>
+              <g id="mitt">
+                <path
+                  d="M-33 252Q-36 49 -39 8C-42 -14 -33 -29 -21 -26C-16 -43 8 -45 15 -31C33 -35 41 -21 39 3L33 252Z"
+                  fill="url(#glove)"
+                  stroke="#cd7c38"
+                  stroke-width="2"
+                />
+                <path
+                  d="M-21 -26Q-17 -21 -18 -10M15 -31Q10 -25 12 -13"
+                  stroke="#d99058"
+                  stroke-width="3"
+                  fill="none"
+                />
+              </g>
+            </defs>
+            <g stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="250" cy="224" r="192" fill="#f5fff7" opacity=".56" />
+              <g opacity=".86">
+                <use href="#sprout" transform="translate(116 279) rotate(-30) scale(1.42)" />
+                <use href="#sprout" transform="translate(119 275) rotate(16) scale(1.34)" />
+                <use href="#sprout" transform="translate(109 279) rotate(-54) scale(.94)" />
+                <use href="#sprout" transform="translate(392 270) rotate(70) scale(1.5)" />
+                <use href="#sprout" transform="translate(396 271) rotate(31) scale(1.36)" />
+                <use href="#sprout" transform="translate(379 279) rotate(106) scale(1.22)" />
+              </g>
+              <g class="spark">
+                <use href="#twinkle" x="106" y="78" />
+                <use href="#twinkle" x="421" y="158" />
+                <use href="#twinkle" x="74" y="142" />
+              </g>
+              <path
+                class="heart"
+                d="M385 67C370 56 360 51 362 39C364 26 377 27 382 36C394 18 414 34 400 51Z"
+                fill="#ff876f"
+              />
+              <g class="pup">
+                <path d="M120 320 Q128 209 211 187L292 186Q374 214 382 320" fill="#d6823c" />
+                <path d="M163 308Q197 201 250 204Q305 207 334 308" fill="#fff5dc" />
+                <path d="M144 197Q243 253 358 195L357 228L264 294Q251 303 238 294L147 227Z" fill="#087d68" />
+                <path
+                  d="M155 222L245 285Q250 288 255 285L348 222"
+                  fill="none"
+                  stroke="#84d7ae"
+                  stroke-width="3"
+                  stroke-dasharray="4 7"
+                />
+                <circle cx="250" cy="260" r="17" fill="#f4b148" />
+                <circle cx="250" cy="258" r="14" fill="#ffd474" />
+                <path d="M244 258h12M250 252v12" fill="none" stroke="#ab601b" stroke-width="4" />
+                <g class="head">
+                  <path
+                    d="M139 152C114 62 188 43 233 41Q209 9 251 31Q292 7 269 40C356 43 376 105 360 161C350 213 308 234 249 234C177 234 144 200 139 152Z"
+                    fill="url(#fur)"
+                  />
+                  <path
+                    class="ear left"
+                    d="M188 54C158 46 112 79 91 119C66 166 86 206 116 202C153 198 150 100 188 54"
+                    fill="url(#flop)"
+                  />
+                  <path
+                    class="ear right"
+                    d="M313 54C348 42 390 79 410 119C436 166 414 206 384 202C347 198 351 100 313 54"
+                    fill="url(#flop)"
+                  />
+                  <path
+                    d="M250 81C224 81 240 139 209 150C148 172 189 233 250 234C312 235 351 172 291 150C260 139 276 81 250 81"
+                    fill="#fff1d7"
+                  />
+                  <g fill="#f0845c" opacity=".72">
+                    <ellipse cx="176" cy="166" rx="16" ry="8" />
+                    <ellipse cx="324" cy="166" rx="16" ry="8" />
+                  </g>
+                  <g class="brows" stroke="#fff0cb" stroke-width="9" fill="none">
+                    <path d="M178 110Q188 102 201 105" />
+                    <path d="M299 105Q312 102 322 110" />
+                  </g>
+                  <g class="open-eyes">
+                    <g fill="#fffaf1">
+                      <ellipse cx="195" cy="137" rx="17" ry="20" />
+                      <ellipse cx="305" cy="137" rx="17" ry="20" />
+                    </g>
+                    <g class="gaze" fill="#293839">
+                      <ellipse cx="196" cy="137" rx="12" ry="15" />
+                      <ellipse cx="304" cy="137" rx="12" ry="15" />
+                      <g fill="white">
+                        <circle cx="192" cy="131" r="4" />
+                        <circle cx="300" cy="131" r="4" />
+                        <circle cx="200" cy="142" r="1.8" />
+                        <circle cx="308" cy="142" r="1.8" />
+                      </g>
+                    </g>
+                  </g>
+                  <path
+                    class="joy"
+                    stroke="#3b3331"
+                    stroke-width="6"
+                    fill="none"
+                    d="M179 138q16 -21 31 0M290 138q16 -21 31 0"
+                  />
+                  <path
+                    class="oops"
+                    stroke="#3b3331"
+                    stroke-width="5"
+                    fill="none"
+                    d="M178 130l27 9 -26 8M322 130l-27 9 26 8"
+                  />
+                  <g class="smile">
+                    <path d="M215 186Q250 176 285 186Q278 223 250 223Q222 223 215 186" fill="#663e32" />
+                    <path d="M228 202Q250 192 272 202V211Q251 237 228 211Z" fill="#f78681" />
+                    <path d="M202 182L213 167H288L298 182Q277 201 250 182Q223 201 202 182" fill="#fff1d7" />
+                    <path
+                      d="M201 179Q223 202 250 182Q277 202 299 179M250 181V166"
+                      stroke="#523a30"
+                      fill="none"
+                      stroke-width="4"
+                    />
+                  </g>
+                  <path
+                    class="oops"
+                    d="M231 203Q249 190 270 202"
+                    stroke="#603732"
+                    stroke-width="5"
+                    fill="none"
+                  />
+                  <path
+                    d="M226 157C226 146 274 146 274 157C272 171 251 182 250 180C246 182 227 168 226 157"
+                    fill="#26393a"
+                  />
+                  <path d="M236 157L245 155" stroke="#617171" stroke-width="4" />
+                </g>
+              </g>
+              <path fill="#84cfb5" d="M0 272Q50 257 127 272T260 279Q386 254 500 270V320H0Z" />
+              <path fill="#55ad94" d="M0 289Q95 270 236 294T500 283V320H0Z" />
+              <g fill="#327a68" opacity=".29">
+                <ellipse cx="159" cy="291" rx="54" ry="8" />
+                <ellipse cx="341" cy="291" rx="54" ry="8" />
+              </g>
+              <g class="paw paw-l"><use href="#mitt" x="161" y="273" /></g>
+              <g class="paw paw-r"><use href="#mitt" x="339" y="273" /></g>
+              <g class="thumb">
+                <path
+                  d="M319 282Q315 219 345 212C369 194 364 166 375 162C392 154 398 176 390 200L386 209H416Q436 209 429 229Q440 239 428 250Q436 263 418 269Q422 285 395 286L386 284L382 337H316Z"
+                  fill="url(#glove)"
+                  stroke="#c67a38"
+                  stroke-width="3"
+                />
+                <path
+                  d="M397 229H429M399 250H428M396 269H418M352 224Q373 221 369 247"
+                  stroke="#d88d4c"
+                  stroke-width="3"
+                  fill="none"
+                />
+                <path
+                  d="M411 181l14 -16M422 194l21 -5M404 168l4 -16"
+                  stroke="#fff"
+                  stroke-width="6"
+                  fill="none"
+                />
+              </g>
+              <g class="oops" stroke="#df633e" stroke-width="6" fill="none">
+                <path d="M172 58l-15 -17M192 46l-4 -22M155 76l-19 -6" />
+              </g>
+            </g>
+          </svg>
+        </div>
+        <form id="loginForm">
+          <p class="kicker">KLINIK HEWAN</p>
+          <h2>Selamat datang!</h2>
+          <p class="sub">Masuk dengan akun petugas klinik.</p>
+          <label
+            >Nama pengguna<span class="inputBox"
+              ><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21v-2q0-5 8-5t8 5v2" /></svg
+              ><input
+                name="username"
+                required
+                autocomplete="username"
+                placeholder="Nama pengguna"
+                maxlength="40" /></span
+          ></label>
+          <label for="pass">Kata sandi</label>
+          <div class="password inputBox">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="11" rx="3" />
+              <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2" />
+            </svg>
+            <input
+              id="pass"
+              name="password"
+              required
+              autocomplete="current-password"
+              type="password"
+              placeholder="Kata sandi"
+            />
+            <button type="button" class="icon" data-act="eye" aria-label="Tampilkan kata sandi"></button>
+          </div>
+          <button type="submit" class="primary wide">Masuk <span data-i="arrow-right"></span></button>
+          <p role="alert" class="error"></p>
+        </form>
+      </div>
+    </section>
+    <div id="app" hidden>
+      <header>
+        <div class="shell bar">
+          <div class="brand"><img src="/assets/logo.svg" alt="" />PawCare</div>
+          <nav aria-label="Menu utama">
+            <button data-tab="antrean"><span data-i="layout-dashboard"></span>Antrean</button
+            ><button data-tab="hewan"><span data-i="paw-print"></span>Pasien</button
+            ><button data-tab="kunjungan"><span data-i="history"></span>Riwayat</button>
+          </nav>
+          <div class="account">
+            <b id="initial"></b>
+            <div><strong id="staff"></strong><small>Petugas klinik</small></div>
+            <button class="icon" title="Keluar" aria-label="Keluar" data-act="logout">
+              <span data-i="log-out"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="shell">
+        <section class="hero">
+          <div>
+            <div id="date"></div>
+            <h1 id="title"></h1>
+            <button class="primary" id="add" data-act="new"></button>
+          </div>
+          <img src="/assets/pets.svg?v=31" alt="" />
+        </section>
+        <div id="stats"></div>
+        <section class="panel">
+          <div class="tools">
+            <h2 id="listTitle"></h2>
+            <div class="actions">
+              <div class="search">
+                <span data-i="search"></span
+                ><input
+                  type="search"
+                  id="search"
+                  placeholder="Hewan / no. HP"
+                  aria-label="Cari nama hewan, pemilik atau nomor HP"
+                />
+              </div>
+              <select id="filter" aria-label="Filter status atau darurat"></select>
+              <button class="border icon" data-act="reload" aria-label="Muat ulang" title="Muat ulang">
+                <span data-i="refresh-cw"></span>
+              </button>
+            </div>
+          </div>
+          <p id="warning" role="alert" class="error"></p>
+          <div id="list"></div>
+          <footer>
+            <span id="count" role="status"></span><span><span id="sync"></span> · PawCare 1.3</span>
+          </footer>
+        </section>
+      </main>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+    <div id="toast" hidden role="status"></div>
+  </body>
+</html>

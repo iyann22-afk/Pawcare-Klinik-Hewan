@@ -1,0 +1,10 @@
+/.runtime/
+/config.local.php
+/.env*
+!.env.example
+*.log
+*.bak
+*.zip
+/.idea/
+/.vscode/
+/node_modules/

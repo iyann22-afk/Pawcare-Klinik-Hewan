@@ -1,0 +1,35 @@
+-- MySQL 8.0.16+ | Pilih basis data kosong sebelum mengimpor.
+CREATE TABLE IF NOT EXISTS petugas (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(40) NOT NULL UNIQUE,
+  nama VARCHAR(80) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS hewan (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(80) NOT NULL,
+  jenis VARCHAR(40) NOT NULL,
+  umur_bulan SMALLINT UNSIGNED NOT NULL,
+  pemilik VARCHAR(100) NOT NULL,
+  hp VARCHAR(16) NOT NULL,
+  dibuat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (hp), INDEX (nama)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS kunjungan (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  hewan_id INT UNSIGNED NOT NULL,
+  petugas_id INT UNSIGNED NOT NULL,
+  keluhan TEXT NOT NULL,
+  ringkasan VARCHAR(360) NULL,
+  urgensi ENUM('rendah','sedang','darurat') NOT NULL,
+  status ENUM('menunggu','diperiksa','selesai','batal') NOT NULL DEFAULT 'menunggu',
+  datang DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  diperbarui DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  versi INT UNSIGNED NOT NULL DEFAULT 1,
+  FOREIGN KEY (hewan_id) REFERENCES hewan(id) ON DELETE RESTRICT,
+  FOREIGN KEY (petugas_id) REFERENCES petugas(id) ON DELETE RESTRICT,
+  INDEX idx_riwayat(hewan_id,datang,id),
+  INDEX idx_antrean(status,datang,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
